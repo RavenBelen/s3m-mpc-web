@@ -151,12 +151,8 @@ function HomePage() {
             Discover our story <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <div
-          className="photo-placeholder"
-          role="img"
-          aria-label="Cooperative photo will be added here"
-        >
-          <span className="placeholder-label">PHOTO AREA</span>
+        <div className="photo-placeholder">
+          <img src="/coopphoto.jpg" alt="S3M MPC members and community" />
         </div>
       </section>
       <section className="services-section">

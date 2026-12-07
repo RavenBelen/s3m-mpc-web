@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const photos = [
   {
-    src: "/people/employee-group-01.jpg",
+    src: "/people/employee-group-01.JPEG",
     label: "S3M MPC employee group photo 1",
   },
   {
@@ -14,8 +14,16 @@ const photos = [
     label: "S3M MPC employee group photo 3",
   },
   {
-    src: "/people/employee-group-04.jpg",
+    src: "/people/employee-group-04.JPG",
     label: "S3M MPC employee group photo 4",
+  },
+   {
+    src: "/people/employee-group-05.JPG",
+    label: "S3M MPC employee group photo 5",
+  },
+   {
+    src: "/people/employee-group-06.jpg",
+    label: "S3M MPC employee group photo 6",
   },
 ];
 

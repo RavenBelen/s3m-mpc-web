@@ -2,11 +2,32 @@ import { useState } from "react";
 import PageHero from "../components/PageHero";
 
 function ContactPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ type: "idle", message: "" });
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    setSubmitted(true);
+    const form = event.currentTarget;
+    setStatus({ type: "sending", message: "Sending your message…" });
+
+    try {
+      const response = await fetch("/api/tickets", {
+        method: "POST",
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        headers: { "Content-Type": "application/json" },
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Unable to send your message.");
+
+      setStatus({
+        type: "success",
+        message: result.emailSent
+          ? `Message received. Your ticket number is ${result.ticketNumber}.`
+          : `Your message is saved locally as ticket ${result.ticketNumber}. Email delivery is not configured or failed.`,
+      });
+      form.reset();
+    } catch (error) {
+      setStatus({ type: "error", message: error.message });
+    }
   }
 
   return (
@@ -57,8 +78,8 @@ function ContactPage() {
             placeholder="you@example.com"
           />
           <label htmlFor="contact-topic">What can we help with?</label>
-          <select id="contact-topic" name="topic">
-            <option>Choose a topic</option>
+          <select id="contact-topic" name="topic" defaultValue="" required>
+            <option value="" disabled>Choose a topic</option>
             <option>Membership</option>
             <option>Services</option>
             <option>Programs</option>
@@ -72,19 +93,19 @@ function ContactPage() {
             placeholder="Write your message..."
             rows="5"
           ></textarea>
-          <button className="button button-yellow" type="submit">
-            Submit message <span>→</span>
+          <div className="contact-honeypot" aria-hidden="true">
+            <label htmlFor="contact-website">Leave this field empty</label>
+            <input id="contact-website" name="website" tabIndex="-1" autoComplete="off" />
+          </div>
+          <button className="button button-yellow" type="submit" disabled={status.type === "sending"}>
+            {status.type === "sending" ? "Sending…" : "Submit message"} <span>→</span>
           </button>
-          {submitted && (
-            <p className="form-note" role="status">
-              Thank you. This sample form needs a connected email service or
-              backend to deliver messages.
+          {status.message && (
+            <p className={`form-note form-note-${status.type}`} role="status">
+              {status.message}
             </p>
           )}
-          <small>
-            This form is a front-end demo; it does not send or store messages
-            yet.
-          </small>
+          <small>Your message will be recorded as a support ticket.</small>
         </form>
       </section>
     </>
