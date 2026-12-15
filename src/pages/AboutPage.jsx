@@ -1,6 +1,26 @@
+import { useState } from "react";
 import PageHero from "../components/PageHero";
 import SectionHeading from "../components/SectionHeading";
 import PeopleCarousel from "../components/PeopleCarousel";
+
+function OrganizationChartImage() {
+  const imagePath = "/people/orgstruct.jpeg";
+  const [imageMissing, setImageMissing] = useState(false);
+
+  return (
+    <div className="organization-photo-placeholder">
+      {imageMissing ? (
+        <span className="placeholder-label">ADD IMAGE: public{imagePath}</span>
+      ) : (
+        <img
+          src={imagePath}
+          alt="S3M MPC organizational structure chart"
+          onError={() => setImageMissing(true)}
+        />
+      )}
+    </div>
+  );
+}
 
 function AboutPage() {
   return (
@@ -174,18 +194,9 @@ function AboutPage() {
           Add the official organizational structure and names when the approved
           chart and employee details are ready.
         </SectionHeading>
-        <div
-          className="organization-photo-placeholder"
-          role="img"
-          aria-label="Portrait organizational chart photo placeholder"
-        >
-          <span className="placeholder-label">
-            PORTRAIT ORGANIZATIONAL CHART PHOTO
-          </span>
-        </div>
+        <OrganizationChartImage />
         <p className="photo-caption">
-          General Assembly and employee structure · Portrait organizational
-          chart to be added
+          General Assembly and employee structure
         </p>
         <div
           className="position-directory"

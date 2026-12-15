@@ -14,7 +14,7 @@ const photos = [
     label: "S3M MPC employee group photo 3",
   },
   {
-    src: "/people/employee-group-04.JPG",
+    src: "/people/employee-group-04.jpg",
     label: "S3M MPC employee group photo 4",
   },
    {
